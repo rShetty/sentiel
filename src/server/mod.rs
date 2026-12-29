@@ -776,7 +776,9 @@ mod tests {
         let resp = app.oneshot(req).await.unwrap();
         assert_eq!(resp.status(), StatusCode::OK);
         assert!(
-            resp.headers().get(header::ACCESS_CONTROL_ALLOW_ORIGIN).is_none(),
+            resp.headers()
+                .get(header::ACCESS_CONTROL_ALLOW_ORIGIN)
+                .is_none(),
             "disallowed origin must not receive access-control-allow-origin"
         );
     }
